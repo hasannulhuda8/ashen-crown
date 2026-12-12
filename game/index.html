@@ -432,7 +432,7 @@ const CARDS = {
   pyreSlam:{n:'Pyre Slam',c:2,t:'Attack',cls:'warden',rar:'common',icon:'🌋',tgt:1,
     txt:u=>`Deal <b>${v(u,15,20)}</b> damage. Apply <b>${v(u,3,5)} Burn</b>.`,
     play:x=>{ hit(x.target,v(x.up,15,20)); applyBurn(x.target,v(x.up,3,5)); }},
-  flameWave:{n:'Flame Wave',c:1,t:'Attack',cls:'warden',rar:'common',icon:'🌊',
+  flameWave:{n:'Flame Wave',c:1,t:'Attack',cls:'warden',rar:'common',icon:'🔥',
     txt:u=>`Deal <b>${v(u,6,9)}</b> damage to ALL enemies. Apply <b>${v(u,2,3)} Burn</b> to ALL.`,
     play:x=>{ hitAll(v(x.up,6,9)); living().forEach(e=>applyBurn(e,v(x.up,2,3))); }},
   bulwark:{n:'Ashen Bulwark',c:2,t:'Skill',cls:'warden',rar:'common',icon:'🧱',
