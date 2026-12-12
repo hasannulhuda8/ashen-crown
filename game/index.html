@@ -17,10 +17,10 @@ html,body{height:100%; overflow:hidden;}
 body{
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   color:var(--ink); background:
-    radial-gradient(1100px 620px at 78% -10%, #4a1638 0%, transparent 55%),
-    radial-gradient(900px 700px at 8% 110%, #3a1a08 0%, transparent 55%),
-    radial-gradient(700px 500px at 50% 45%, #1d1030 0%, transparent 70%),
-    var(--bg);
+    radial-gradient(1100px 620px at 78% -10%, #6e2050 0%, transparent 58%),
+    radial-gradient(900px 700px at 8% 110%, #5a2a0c 0%, transparent 58%),
+    radial-gradient(760px 540px at 50% 45%, #2e1a4a 0%, transparent 72%),
+    #140b20;
 }
 #embers{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;}
 #app{position:relative; z-index:2; height:100vh; display:flex; flex-direction:column;}
@@ -124,9 +124,20 @@ button{font-family:inherit; cursor:pointer; color:var(--ink);}
   background:radial-gradient(60% 100% at 50% 100%,rgba(255,122,47,.20),transparent 70%); pointer-events:none;}
 #arena .backdrop{position:absolute; inset:0; pointer-events:none; z-index:1;
   background:
-    radial-gradient(340px 340px at 74% 34%, transparent 58%, rgba(255,122,47,.20) 62%, rgba(255,77,94,.10) 68%, transparent 74%),
-    radial-gradient(520px 300px at 74% 30%, rgba(120,30,60,.35), transparent 70%),
-    radial-gradient(300px 300px at 14% 40%, rgba(255,150,60,.13), transparent 70%);}
+    radial-gradient(360px 360px at 74% 34%, transparent 56%, rgba(255,150,70,.34) 61%, rgba(255,77,94,.18) 68%, transparent 75%),
+    radial-gradient(560px 330px at 74% 30%, rgba(170,50,80,.42), transparent 72%),
+    radial-gradient(340px 340px at 14% 40%, rgba(255,170,80,.22), transparent 72%),
+    radial-gradient(900px 420px at 50% 18%, rgba(120,80,200,.20), transparent 75%);}
+#arena.glow-warden .backdrop{box-shadow:inset 0 0 190px rgba(255,94,31,.34);}
+#arena.glow-oracle .backdrop{box-shadow:inset 0 0 190px rgba(124,84,255,.40);}
+#arena.glow-beast .backdrop{box-shadow:inset 0 0 190px rgba(46,204,140,.32);}
+#arena.glow-warden #playerbox .art{filter:drop-shadow(0 0 26px rgba(255,122,47,.85)) drop-shadow(0 16px 22px rgba(0,0,0,.6));}
+#arena.glow-oracle #playerbox .art{filter:drop-shadow(0 0 26px rgba(157,107,255,.9)) drop-shadow(0 16px 22px rgba(0,0,0,.6));}
+#arena.glow-beast #playerbox .art{filter:drop-shadow(0 0 26px rgba(80,224,150,.85)) drop-shadow(0 16px 22px rgba(0,0,0,.6));}
+#arena.glow-oracle #energyorb{background:radial-gradient(circle at 35% 30%,#e6dcff,#9d6bff 55%,#4a24a8);
+  border-color:#e6dcff; box-shadow:0 0 32px rgba(157,107,255,.85); color:#1c0b3d;}
+#arena.glow-beast #energyorb{background:radial-gradient(circle at 35% 30%,#d8ffb0,#4dd47e 55%,#14663c);
+  border-color:#d8ffb0; box-shadow:0 0 32px rgba(77,212,126,.8); color:#06280f;}
 #arena .pillars{position:absolute; left:0; right:0; bottom:190px; height:330px; z-index:1;
   pointer-events:none; opacity:.5;
   background:
@@ -135,13 +146,13 @@ button{font-family:inherit; cursor:pointer; color:var(--ink);}
       transparent 60% 90%,rgba(20,10,34,.9) 90% 93%,transparent 93%);}
 #stage{flex:1; display:flex; align-items:flex-end; justify-content:space-between;
   padding:6px 46px 8px; position:relative; z-index:2; min-height:0;}
-#playerbox{width:250px; text-align:center; position:relative;}
-#playerbox .art{height:242px; display:grid; place-items:end center; filter:drop-shadow(0 16px 22px rgba(0,0,0,.65));}
+#playerbox{width:272px; text-align:center; position:relative;}
+#playerbox .art{height:272px; display:grid; place-items:end center; filter:drop-shadow(0 16px 22px rgba(0,0,0,.65));}
 #enemies{display:flex; gap:30px; align-items:flex-end; justify-content:flex-end; flex:1;}
-.enemy{width:232px; text-align:center; position:relative; transition:transform .15s;}
-.enemy .art{height:256px; display:grid; place-items:end center; filter:drop-shadow(0 16px 22px rgba(0,0,0,.65));}
-.enemy.boss{width:302px;}
-.enemy.boss .art{height:296px;}
+.enemy{width:258px; text-align:center; position:relative; transition:transform .15s;}
+.enemy .art{height:288px; display:grid; place-items:end center; filter:drop-shadow(0 0 18px rgba(255,120,60,.28)) drop-shadow(0 16px 22px rgba(0,0,0,.65));}
+.enemy.boss{width:330px;}
+.enemy.boss .art{height:322px;}
 .enemy.targetable{cursor:pointer;}
 .enemy.targetable .art{filter:drop-shadow(0 0 20px rgba(255,77,94,.85));}
 .enemy.targetable:hover{transform:translateY(-5px) scale(1.02);}
@@ -154,6 +165,7 @@ button{font-family:inherit; cursor:pointer; color:var(--ink);}
 .intent{display:inline-flex; align-items:center; gap:6px; font-weight:900; font-size:16px;
   padding:4px 14px; border-radius:999px; margin-bottom:2px; border:1.5px solid;
   background:rgba(8,4,14,.82); position:relative; z-index:4;}
+.enemy.boss .intent{position:relative; top:30px; z-index:6;}
 .intent.atk{color:#ff8b96;border-color:var(--blood); box-shadow:0 0 14px rgba(255,77,94,.45);}
 .intent.def{color:#9fd8ff;border-color:#4da3ff;}
 .intent.buff{color:#ffe1a8;border-color:var(--gold);}
@@ -187,6 +199,22 @@ button{font-family:inherit; cursor:pointer; color:var(--ink);}
   border:3px solid #ffe1a8; box-shadow:0 0 30px rgba(255,122,47,.75); color:#2a1002;}
 #energyorb .n{font-size:34px; font-weight:900; line-height:1;}
 #energyorb .t{font-size:10px; font-weight:900; letter-spacing:.22em;}
+#resonance{position:absolute; left:132px; bottom:58px; width:184px; z-index:6; padding:8px 11px 9px;
+  border-radius:14px; background:rgba(10,5,18,.88); border:1.8px solid rgba(245,196,81,.65);
+  box-shadow:0 0 20px rgba(245,196,81,.35);}
+#resonance .rt{font-size:10.5px; font-weight:900; letter-spacing:.18em; color:#ffe1a8;
+  display:flex; justify-content:space-between;}
+#resonance .pips{display:flex; gap:3.5px; margin-top:6px;}
+#resonance .pip{flex:1; height:13px; border-radius:4px; background:#2a183d; border:1px solid #5a3a78;}
+#resonance .pip.on{background:linear-gradient(180deg,#ffe9b0,#ffb347 60%,#ff7a2f);
+  border-color:#ffe1a8; box-shadow:0 0 8px rgba(255,170,60,.8);}
+#arena.glow-oracle #resonance .pip.on{background:linear-gradient(180deg,#e6dcff,#9d6bff 60%,#5a2ad0);
+  border-color:#e6dcff; box-shadow:0 0 8px rgba(157,107,255,.85);}
+#arena.glow-beast #resonance .pip.on{background:linear-gradient(180deg,#d8ffb0,#4dd47e 60%,#178a4c);
+  border-color:#d8ffb0; box-shadow:0 0 8px rgba(77,212,126,.85);}
+#resonance .rhint{font-size:10.5px; color:var(--dim); margin-top:5px; line-height:1.35;}
+#savedind{font-size:12px; font-weight:800; color:#7ee06b; opacity:0; transition:opacity .3s; white-space:nowrap;}
+#savedind.show{opacity:1;}
 #piles{position:absolute; right:30px; bottom:40px; display:flex; gap:12px; z-index:6;}
 .pile{width:70px; height:96px; border-radius:10px; display:grid; place-items:center; text-align:center;
   background:linear-gradient(160deg,#2c1846,#150a26); border:1.8px solid #6b4390; cursor:pointer; transition:.15s;}
@@ -209,7 +237,7 @@ button{font-family:inherit; cursor:pointer; color:var(--ink);}
 .card.oracle{border-color:#8a63e0;background:linear-gradient(175deg,#35205e,#150a2a 72%)}
 .card.beast{border-color:#5da83a;background:linear-gradient(175deg,#1e3d16,#101c14 72%)}
 .card.any{border-color:#c9a83f;background:linear-gradient(175deg,#453614,#1a1220 72%)}
-.combanner{position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:5;
+.combanner{position:absolute; left:43%; top:10px; transform:translateX(-50%); z-index:5;
   font-family:Georgia,serif; font-size:21px; font-weight:700; letter-spacing:.05em;
   padding:8px 26px; border-radius:999px; color:#ffe9b0; white-space:nowrap;
   background:rgba(20,8,6,.88); border:2px solid var(--ember);
@@ -227,7 +255,8 @@ button{font-family:inherit; cursor:pointer; color:var(--ink);}
 .card.oracle .cart{background:radial-gradient(circle at 50% 65%,rgba(157,107,255,.45),rgba(10,5,18,.9) 75%);}
 .card.beast .cart{background:radial-gradient(circle at 50% 65%,rgba(126,224,107,.35),rgba(10,5,18,.9) 75%);}
 .card .ctype{text-align:center; font-size:9.5px; font-weight:900; letter-spacing:.24em; color:var(--dim);}
-.card .ctext{font-size:12.3px; line-height:1.34; text-align:center; margin-top:4px; color:#efe4ff;}
+.card .ctext{font-size:12.6px; line-height:1.36; text-align:center; margin-top:4px; color:#ffffff;
+  text-shadow:0 1px 3px rgba(0,0,0,.8);}
 .card .ctext b{color:var(--gold)}
 .card .up{color:#7ee06b; font-weight:900;}
 .card.static{cursor:default; margin:0;}
@@ -666,7 +695,7 @@ function playerArt(cls,h){
 }
 function enemyArt(kind,h){
   const e=ENEMIES[kind]; h=Math.round((h||210)*(e.scale||1));
-  const c=e.hue, dark='#2e1740';
+  const c=e.hue, dark='#40245c';
   const bodies={
     ashImp:`<path d="M-40,80 Q-58,0 -30,-38 L-52,-74 L-16,-50 Q0,-60 16,-50 L52,-74 L30,-38 Q58,0 40,80 Q0,94 -40,80Z" fill="${dark}" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>
       <circle cx="-15" cy="-16" r="6" fill="#ffd98a"/><circle cx="15" cy="-16" r="6" fill="#ffd98a"/>
@@ -813,14 +842,39 @@ function availableNodes(){
 }
 function isAvail(r,i){ return availableNodes().some(a=>a.r===r&&a.i===i); }
 
-/* save / load (map-level checkpoint: refreshing mid-combat returns to the map) */
+/* save / load: the complete state, including mid-combat.
+   Event choices hold functions, so only the event id is serialized
+   and the event is rehydrated from EVENTS on load. */
+function serializePending(){
+  if(!pending) return null;
+  const p=Object.assign({},pending);
+  if(p.event) p.event={id:p.event.id};
+  return p;
+}
 function saveRun(){
-  if(shotMode||!R) return;
-  try{ localStorage.setItem(SAVE_KEY,JSON.stringify({R,rngState,screen:'map'})); }catch(e){}
+  if(shotMode||!R||screen==='title'||screen==='end') return;
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(
+      {R,C,screen,pending:serializePending(),rngState,armedPotion}));
+    const ind=document.getElementById('savedind');
+    if(ind){ ind.classList.add('show');
+      clearTimeout(saveRun._t);
+      saveRun._t=setTimeout(()=>ind.classList.remove('show'),1600); }
+  }catch(e){}
 }
 function loadSave(){
   try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
-    if(s&&s.R&&s.R.map){ R=s.R; rngState=s.rngState||R.seed; screen='map'; return true; } }catch(e){}
+    if(s&&s.R&&s.R.map){
+      R=s.R; C=s.C||null; rngState=s.rngState||R.seed;
+      screen=s.screen&&s.screen!=='title'?s.screen:'map';
+      pending=s.pending||null; armedPotion=(s.armedPotion!=null?s.armedPotion:-1);
+      if(pending&&pending.event&&pending.event.id)
+        pending.event=EVENTS.find(e=>e.id===pending.event.id)||EVENTS[0];
+      if(screen==='combat'&&!C) screen='map';
+      render();
+      if(screen==='combat'&&C&&C.busy&&!C.over) resumeEnemyQueue();
+      return true;
+    } }catch(e){}
   return false;
 }
 function hasSave(){ try{ return !!localStorage.getItem(SAVE_KEY); }catch(e){ return false; } }
@@ -878,7 +932,7 @@ function startCombat(kinds,nodeType){
     draw:shuffle(R.deck.map(c=>({id:c.id,up:c.up}))), hand:[], discard:[], exhaust:[],
     energy:3, maxEnergy:3+(hasRelic('energyCore')?1:0), block:0, str:0, thorns:0,
     powers:{}, nextEnergy:0, turn:1, selected:-1, busy:false, nodeType,
-    log:[], over:false };
+    resonance:0, queue:[], log:[], over:false };
   if(hasRelic('ironCrownlet')) C.block+=8;
   if(hasRelic('thornSigil')) C.thorns+=3;
   if(hasRelic('glassDagger')) C.str+=2;
@@ -948,9 +1002,48 @@ function bossPhaseCheck(e){
 }
 function block(n){ const total=n+(hasRelic('stoneSkin')?2:0); C.block+=total; sfx.block();
   floatAt($('#playerbox'),'+'+total+' 🛡️','blockn'); }
-function applyBurn(e,n){ if(e&&e.hp>0&&n>0){ e.burn+=n; e.flash='burnflash'; sfx.burn(); } }
+function applyBurn(e,n){ if(e&&e.hp>0&&n>0){ e.burn+=n; e.flash='burnflash'; sfx.burn();
+  if(R.cls==='warden') gainRes(1); } }
 function applyPoison(e,n){ if(e&&e.hp>0&&n>0){ e.poison+=n; sfx.poison(); } }
-function applyMark(e,n){ if(e&&e.hp>0&&n>0){ e.mark+=n+(hasRelic('voidLens')?0:0); tone(880,.14,'sine',.06,1320); } }
+function applyMark(e,n){ if(e&&e.hp>0&&n>0){ e.mark+=n; tone(880,.14,'sine',.06,1320);
+  if(R.cls==='oracle') gainRes(1); } }
+/* Crown Resonance: one shared meter, three different payoffs.
+   Every 5 Resonance is spent automatically on the class effect. */
+const RES_TIP={
+  warden:'Crown Resonance — the Warden gains Resonance whenever Burn is applied or ticks. Every 5 Resonance converts into +4 Thorns and 6 Block.',
+  oracle:'Crown Resonance — the Oracle gains Resonance whenever a Void Mark is applied. Every 5 Resonance reshapes the draw pile: draw 2 cards and gain 1 Energy.',
+  beast:'Crown Resonance — the Beast gains Resonance whenever Poison ticks. Every 5 Resonance heals 6 HP and bursts 4 damage to ALL enemies.',
+};
+const RES_HINT={
+  warden:'Burn feeds it · 5 → Thorns + Block',
+  oracle:'Marks feed it · 5 → draw 2, +1 Energy',
+  beast:'Poison ticks feed it · 5 → heal + burst',
+};
+function gainRes(n){
+  if(!C||C.over) return;
+  C.resonance=clamp((C.resonance||0)+n,0,10);
+  while(C.resonance>=5){
+    C.resonance-=5;
+    sfx.power();
+    if(R.cls==='warden'){
+      C.thorns+=4; C.block+=6;
+      toast('👑 Crown Resonance! +4 Thorns, +6 Block');
+      logMsg('Crown Resonance: thorns of ash erupt (+4 Thorns, +6 Block).');
+      floatAt($('#playerbox'),'👑 RESONANCE','goldn');
+    } else if(R.cls==='oracle'){
+      draw(2); C.energy+=1;
+      toast('👑 Crown Resonance! Draw 2, +1 Energy');
+      logMsg('Crown Resonance: the draw pile reshapes itself (draw 2, +1 Energy).');
+      floatAt($('#playerbox'),'👑 RESONANCE','goldn');
+    } else {
+      heal(6);
+      toast('👑 Crown Resonance! Heal 6, thorn burst 4 to ALL');
+      logMsg('Crown Resonance: the bramble blooms (heal 6, burst 4 to ALL).');
+      floatAt($('#playerbox'),'👑 RESONANCE','heal');
+      living().slice().forEach(e=>rawHit(e,4,'heal'));
+    }
+  }
+}
 function weakE(e,n){ if(e&&e.hp>0)e.weak+=n; }
 function vulnE(e,n){ if(e&&e.hp>0)e.vuln+=n; }
 function energy(n){ C.energy+=n; tone(660,.12,'triangle',.07,990); }
@@ -1026,23 +1119,35 @@ function endTurn(){
   C.busy=true; C.selected=-1; armedPotion=-1;
   if(C.weak>0) C.weak--;
   C.discard.push(...C.hand); C.hand=[];
-  render();
-  const queue=living().slice();
-  let delay=420;
-  queue.forEach(e=>{
-    setTimeout(()=>enemyAct(e),delay); delay+=720;
-  });
+  C.queue=living().map(e=>C.enemies.indexOf(e));
+  render(); /* autosaves the exact enemy-turn state, queue included */
+  resumeEnemyQueue();
+}
+/* Processes the saved enemy queue one step at a time. Because the queue
+   itself is part of the save, refreshing mid-enemy-turn resumes exactly
+   where it left off instead of restarting or skipping enemy actions. */
+function resumeEnemyQueue(){
+  if(!C||C.over) return;
+  if(!C.queue||!C.queue.length){
+    setTimeout(()=>{ if(C&&!C.over&&R.hp>0) startPlayerTurn(); },420);
+    return;
+  }
   setTimeout(()=>{
-    if(!C||C.over) return;
-    if(R.hp<=0) return;
-    startPlayerTurn();
-  },delay+120);
+    if(!C||C.over||R.hp<=0) return;
+    const idx=C.queue.shift();
+    const e=C.enemies[idx];
+    if(e&&e.hp>0) enemyAct(e);
+    render();
+    if(C&&!C.over&&R.hp>0) resumeEnemyQueue();
+  },620);
 }
 function enemyAct(e){
   if(!C||C.over||e.hp<=0||R.hp<=0) return;
   /* status ticks first */
-  if(e.burn>0){ e.flash='burnflash'; rawHit(e,e.burn,'burnn'); e.burn=Math.max(0,e.burn-1); sfx.burn(); }
-  if(e.hp>0&&e.poison>0){ rawHit(e,e.poison,'heal'); e.poison=Math.max(0,e.poison-1); sfx.poison(); }
+  if(e.burn>0){ e.flash='burnflash'; rawHit(e,e.burn,'burnn'); e.burn=Math.max(0,e.burn-1); sfx.burn();
+    if(R.cls==='warden') gainRes(1); }
+  if(e.hp>0&&e.poison>0){ rawHit(e,e.poison,'heal'); e.poison=Math.max(0,e.poison-1); sfx.poison();
+    if(R.cls==='beast') gainRes(1); }
   render();
   if(e.hp<=0){ checkVictory(); return; }
   const it=e.intent; if(!it) return;
@@ -1090,7 +1195,7 @@ function startPlayerTurn(){
 }
 function checkVictory(){
   if(!C||C.over) return;
-  if(living().length===0){ C.over=true; setTimeout(combatVictory,650); }
+  if(living().length===0){ C.over=true; saveRun(); setTimeout(combatVictory,650); }
 }
 function combatVictory(){
   const nodeType=C.nodeType;
@@ -1180,6 +1285,7 @@ function hudHTML(){
     <div id="relicbar">${relics}</div>
     <div class="spacer"></div>
     <div id="potionbar">${potions}</div>
+    <span id="savedind">💾 Saved</span>
     <button class="hudbtn" data-action="deck">🃏 Deck (${R.deck.length})</button>
     <button class="hudbtn" data-action="mute">${muted?'🔇':'🔊'}</button>
     <button class="hudbtn" data-action="help">?</button>
@@ -1295,7 +1401,7 @@ function combatHTML(){
         ${targeting&&e.hp>0?'targetable':''} ${e.flash||''}" data-enemy="${i}"
         ${targeting&&e.hp>0?`data-action="target" data-i="${i}"`:''}>
       ${e.hp>0?intentHTML(e):'<div class="intent def">💀</div>'}
-      <div class="art">${enemyArt(e.kind,ENEMIES[e.kind].boss?222:242)}</div>
+      <div class="art">${enemyArt(e.kind,ENEMIES[e.kind].boss?242:286)}</div>
       <div class="ename">${e.name}</div>
       <div class="hpbar"><div class="fill" style="width:${pct}%"></div>
         <div class="num">❤️ ${Math.max(0,e.hp)} / ${e.maxhp}${e.block>0?' · 🛡️ '+e.block:''}</div></div>
@@ -1315,14 +1421,14 @@ function combatHTML(){
   if(C.powers.armor)pchips+=`<span class="chip block">♨️ Armor ${C.powers.armor}</span>`;
   if(C.powers.sing)pchips+=`<span class="chip mark">🌌 Singularity</span>`;
   const log=C.log.slice(-5).map(m=>`<div>${esc(m)}</div>`).join('');
-  return `<div id="arena">
+  return `<div id="arena" class="glow-${R.cls}">
     <div class="backdrop"></div><div class="pillars"></div>
     <div class="ground"></div>
     ${C.banner?`<div class="combanner">${C.banner}</div>`:''}
     <div id="combatlog">${log}</div>
     <div id="stage">
       <div id="playerbox">
-        <div class="art">${playerArt(R.cls,238)}</div>
+        <div class="art">${playerArt(R.cls,268)}</div>
         <div class="ename">${CLASSES[R.cls].name}</div>
         <div class="hpbar player"><div class="fill" style="width:${clamp(R.hp/R.maxhp*100,0,100)}%"></div>
           <div class="num">❤️ ${R.hp} / ${R.maxhp}${C.block>0?' · 🛡️ '+C.block:''}</div></div>
@@ -1332,6 +1438,12 @@ function combatHTML(){
     </div>
     <div id="handbar">
       <div id="energyorb"><div><div class="n">${C.energy}/${C.maxEnergy}</div><div class="t">ENERGY</div></div></div>
+      <div id="resonance" title="${RES_TIP[R.cls]}">
+        <div class="rt"><span>👑 CROWN RESONANCE</span><span>${C.resonance||0}/10</span></div>
+        <div class="pips">${Array.from({length:10},(_,k)=>
+          `<div class="pip ${k<(C.resonance||0)?'on':''}"></div>`).join('')}</div>
+        <div class="rhint">${RES_HINT[R.cls]}</div>
+      </div>
       <div id="hand">${hand||'<div style="color:var(--dim);padding-bottom:70px;font-weight:700">No cards in hand</div>'}</div>
       <button class="btn" id="endturn" data-action="endturn" ${C.busy?'disabled':''}>
         ${C.busy?'Enemy turn…':'End Turn ⏭️'}</button>
@@ -1491,6 +1603,9 @@ function overlayHTML(){
         <b>Weak</b> = 25% less attack damage. <b>Vulnerable</b> = 50% more damage taken.<br>
         <b style="color:var(--gold)">Burn / Poison</b> tick at the start of the enemy turn, then drop by 1.
         <b>Void Marks</b> feed Oracle cards. <b>Thorns</b> punish attackers.<br>
+        <b style="color:var(--gold)">👑 Crown Resonance:</b> one meter, three payoffs. The Warden feeds it with
+        Burn and converts every 5 into Thorns + Block; the Oracle feeds it with Void Marks and reshapes
+        the draw pile (draw 2, +1 Energy); the Beast feeds it with Poison ticks and blooms (heal + burst).<br>
         <b style="color:var(--gold)">Potions</b> (top bar) can be drunk any time in combat — they cost no energy.<br>
         <b style="color:var(--gold)">Keys:</b> <span class="kbd">1</span>–<span class="kbd">9</span> play a card,
         <span class="kbd">E</span> end turn, <span class="kbd">Esc</span> cancel targeting.
@@ -1523,6 +1638,7 @@ function render(){
   else if(screen==='end') body=endHTML();
   app.innerHTML=hudHTML()+body+overlayHTML();
   if(C) C.enemies.forEach(e=>e.flash='');
+  saveRun(); /* autosave every state change, combat included */
 }
 
 /* ---------------- input ---------------- */
@@ -1674,6 +1790,7 @@ function stageShot(kind){
     C.energy=4; C.maxEnergy=4;
     C.log=['The Monarch enrages!','You play Singularity.','Void Marks gather…'];
     C.banner='👑 THE MONARCH ENRAGES — 6 VOID MARKS';
+    C.resonance=8;
     render(); return;
   }
   /* cover: dramatic mid-combat vs an elite */
@@ -1693,6 +1810,7 @@ function stageShot(kind){
   C.energy=3;
   C.log=['Pyre Golem burns for 9.','You play Flame Wave.','Burn spreads through the ash.'];
   C.banner='🔥 BURN 9 — IGNITE IS READY';
+  C.resonance=7;
   render();
 }
 

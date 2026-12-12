@@ -23,8 +23,15 @@ crown from the fire.
   sites and from events, deck thinning at the merchant
 - **14 relics, 8 potions, 6 events**, elites that drop relics, and a
   final boss with enrage phases and summons
-- **Save / continue** via local browser storage, restart from the
-  end-of-run screen, full victory and defeat flows
+- **Crown Resonance**, the signature meter: one shared gauge, three
+  payoffs — the Warden feeds it with Burn and converts every 5 into
+  Thorns + Block, the Oracle feeds it with Void Marks and reshapes the
+  draw pile, the Beast feeds it with Poison ticks and blooms into
+  healing plus a thorn burst
+- **Save / continue** via local browser storage — the complete state,
+  including mid-combat hand, piles, enemy intents and turn number, is
+  autosaved on every change; refreshing mid-enemy-turn resumes the
+  enemy queue exactly where it stopped
 - Keyboard support: `1`–`9` play cards, `E` end turn, `Esc` cancel
 
 ## Run it
