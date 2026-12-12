@@ -1,3 +1,6 @@
+// ASHEN CROWN: Embers of the Void — entrypoint. The game itself lives in game/index.html
+// (one self-contained file: three classes, Crown Resonance, a branching nine-floor map,
+// the Ashen Monarch). This program only packages game/ and screenshots/ for the judges.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
